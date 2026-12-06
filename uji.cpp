@@ -1,10 +1,30 @@
 #include <iostream>
+#include <sstream>
 #include "sipus.h"
 
 int lulus = 0, gagal = 0;
 void cek(bool kondisi, const string& nama) {
     cout << (kondisi ? "[LULUS] " : "[GAGAL] ") << nama << endl;
     kondisi ? lulus++ : gagal++;
+}
+
+void bagian(const string& judul) {
+    cout << "\n== " << judul << " ==\n";
+}
+
+int cariJudulSenyap(const DaftarBuku& d, const string& kata) {
+    ostringstream sampah;
+    streambuf* asli = cout.rdbuf(sampah.rdbuf());
+    int hasil = cariJudul(d, kata);
+    cout.rdbuf(asli);
+    return hasil;
+}
+int riwayatSenyap(const Transaksi arr[], int n, const string& id) {
+    ostringstream sampah;
+    streambuf* asli = cout.rdbuf(sampah.rdbuf());
+    int hasil = riwayatRekursif(arr, n, id);
+    cout.rdbuf(asli);
+    return hasil;
 }
 
 int main() {
@@ -15,7 +35,7 @@ int main() {
     inisialisasi(a, 2);
     inisialisasi(t, 2);
 
-    // F1 buku
+    bagian("F1 - Kelola Buku");
     tambahBuku(d, {"BK-002", "Struktur Data", "Wati", 0, 2024, 2, 0});
     tambahBuku(d, {"BK-001", "Algoritma", "Budi", 0, 2023, 3, 0});
     tambahBuku(d, {"BK-003", "Basis Data", "Sari", 1, 2022, 2, 0});   // memicu pembesaran
@@ -32,7 +52,7 @@ int main() {
     cek(hapusBuku(d, "BK-005") && d.n == 4, "F1 hapus buku");
     cek(!hapusBuku(d, "BK-999"), "F1 hapus buku tak ada ditolak");
 
-    // F2 anggota
+    bagian("F2 - Kelola Anggota");
     tambahAnggota(a, {"AG-001", "Ani", "IF", 0});
     tambahAnggota(a, {"AG-002", "Budi", "SI", 0});
     tambahAnggota(a, {"AG-003", "Citra", "IF", 0});
@@ -40,7 +60,7 @@ int main() {
     cek(!tambahAnggota(a, {"AG-001", "Lain", "IF", 0}), "F2 ID ganda ditolak");
     cek(ubahAnggota(a, "AG-003", "Citra D", "TI") && cariAnggota(a, "AG-003")->prodi == "TI", "F2 ubah anggota");
 
-    // F3 peminjaman
+    bagian("F3 - Peminjaman");
     cek(pinjamBuku(t, d, a, "AG-001", "BK-001", {1, 11, 2026}), "F3 pinjam berhasil");
     cek(cariKode(d, "BK-001")->stok == 2 && cariAnggota(a, "AG-001")->sedangPinjam == 1 && t.n == 1,
         "F3 stok, jumlah pinjam, transaksi terbarui");
@@ -56,7 +76,7 @@ int main() {
     cek(!pinjamBuku(t, d, a, "AG-003", "BK-999", {1, 11, 2026}), "F3 buku tak ada ditolak");
     cek(bukuSedangDipinjam(t, "BK-003"), "F3 buku yang dipinjam terdeteksi");
 
-    // F4 pengembalian dan denda 
+    bagian("F4 - Pengembalian dan Denda");
     cek(kembalikanBuku(t, d, a, 1, {8, 11, 2026}) && t.data[0].denda == 0, "F4 tepat waktu (hari ke-7) denda 0");
     cek(kembalikanBuku(t, d, a, 2, {11, 11, 2026}) && t.data[1].denda == 3000, "F4 terlambat 3 hari = Rp3000");
     cek(!kembalikanBuku(t, d, a, 2, {12, 11, 2026}), "F4 kembali dua kali ditolak");
@@ -70,15 +90,15 @@ int main() {
     cek(tambahHari({30, 12, 2026}, 7).tahun == 2027 && tambahHari({30, 12, 2026}, 7).hari == 6, "F4 tambah hari lintas tahun");
     cek(!tanggalValid({31, 4, 2026}) && tanggalValid({29, 2, 2028}), "validasi tanggal");
 
-    // F5 pencarian 
+    bagian("F5 - Pencarian");
     urutkanKode(d);
     cek(binarySearchKode(d.data, 0, d.n - 1, "BK-003") == 2, "F5 binary search rekursif ketemu");
     cek(binarySearchKode(d.data, 0, d.n - 1, "BK-999") == -1, "F5 kode tidak ada");
     cek(cariKode(d, "BK-999") == nullptr, "F5 cariKode tidak ada = nullptr");
-    cek(cariJudul(d, "STRUKTUR") == 1, "F5 cari judul tidak peka huruf");
-    cek(cariJudul(d, "tidak-ada-xyz") == 0, "F5 cari judul tidak cocok");
+    cek(cariJudulSenyap(d, "STRUKTUR") == 1, "F5 cari judul tidak peka huruf");
+    cek(cariJudulSenyap(d, "tidak-ada-xyz") == 0, "F5 cari judul tidak cocok");
 
-    // F6 pengurutan
+    bagian("F6 - Pengurutan");
     urutkanJudul(d);
     cek(d.data[0].judul == "Algoritma" && d.data[3].judul == "Struktur Data", "F6 urut judul");
     urutkanDipinjam(d);
@@ -87,7 +107,7 @@ int main() {
     urutkanKode(d);
     cek(d.data[0].kode == "BK-001" && d.data[3].kode == "BK-004", "F6 urut kode (record utuh tertukar)");
 
-    // F7 rekap
+    bagian("F7 - Rekap Kategori x Bulan");
     int rekap[JML_KATEGORI][JML_BULAN];
     isiRekap(t, d, rekap, 2026);
     cek(rekap[0][10] == 2 && rekap[1][10] == 1 && rekap[2][11] == 1, "F7 isi rekap kategori x bulan");
@@ -99,18 +119,18 @@ int main() {
         for (int m = 0; m < JML_BULAN; m++) semua += rekap[k][m];
     cek(semua == t.n, "F7 total seluruh sel = jumlah transaksi");
 
-    // F8 rekursif
+    bagian("F8 - Total Denda dan Riwayat (Rekursif)");
     cek(totalDendaRekursif(t.data, t.n) == 3000, "F8 total denda rekursif");
     cek(totalDendaRekursif(t.data, 0) == 0, "F8 total denda array kosong");
-    cek(riwayatRekursif(t.data, t.n, "AG-001") == 3, "F8 riwayat anggota (3 transaksi)");
-    cek(riwayatRekursif(t.data, t.n, "AG-003") == 0, "F8 riwayat anggota tanpa transaksi");
+    cek(riwayatSenyap(t.data, t.n, "AG-001") == 3, "F8 riwayat anggota (3 transaksi)");
+    cek(riwayatSenyap(t.data, t.n, "AG-003") == 0, "F8 riwayat anggota tanpa transaksi");
 
-    // memori
+    bagian("Memori");
     bebaskan(d);
     bebaskan(a);
     bebaskan(t);
     cek(d.data == nullptr && a.data == nullptr && t.data == nullptr, "memori dibebaskan");
 
-    cout << lulus << " lulus, " << gagal << " gagal\n";
+    cout << "\n" << lulus << " lulus, " << gagal << " gagal\n";
     return gagal == 0 ? 0 : 1;
 }
