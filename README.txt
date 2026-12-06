@@ -1,18 +1,15 @@
-SiPus - Sistem Peminjaman Perpustakaan Mini
-Kelompok 12 - Kelas E
+SiPus - Sistem Peminjaman Perpustakaan Mini (Tugas Besar PSD)
+Kelompok : 12
+Anggota 1: Sarah Nafila Hawwa
+NIM : 260530911100
+Anggota 2: Ni Kadek Kesya Putri
+NIM : 260530911089
+Repositori: https://github.com/snafila71-tech/Sipus-Perpustakaan.git
 
-File:
-- sipus.h       : deklarasi struct dan prototype fungsi
-- buku.cpp      : implementasi F1 (kelola buku)
-- anggota.cpp   : implementasi F2 (kelola anggota)
-- main.cpp      : menu utama dan input program
-
-Cara compile (C++17):
-g++ -std=c++17 -Wall -Wextra -pedantic main.cpp buku.cpp anggota.cpp -o sipus
-
-Cara menjalankan:
-./sipus
-
-Catatan:
-Ini adalah versi awal untuk memulai Milestone 1 dan sebagian Milestone 2.
-Uji program, pahami setiap fungsi, dan sesuaikan bersama anggota kelompok sebelum dikumpulkan.
+Kompilasi program utama:
+  g++ -std=c++17 -Wall -o sipus main.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+Kompilasi pengujian:
+  g++ -std=c++17 -Wall -o uji uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+Dengan AddressSanitizer (tambahkan -fsanitize=address, mis.):
+  g++ -std=c++17 -Wall -fsanitize=address -o sipus_asan main.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+  g++ -std=c++17 -Wall -fsanitize=address -o uji_asan uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
