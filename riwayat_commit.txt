@@ -1,0 +1,9 @@
+﻿e665af1 | kkodokhijau | 2026-12-06 | Tambah riwayat commit
+575afca | kkodokhijau | 2026-12-06 | Pindahkan source ke folder kode, hapus exe
+8f21785 | kkodokhijau | 2026-12-06 | Update kode
+a2ad936 | kkodokhijau | 2026-12-06 | tambahan dan pembaruan
+a1212d2 | snafila71-tech | 2026-11-24 | Create nama_anggota_kelompok12.txt
+59d4e90 | snafila71-tech | 2026-11-24 | Add files via upload
+c58f104 | snafila71-tech | 2026-11-24 | Delete Rancangan_Tugas_Minggu_1_SiPus_Kelompok_12.pdf
+538ec67 | snafila71-tech | 2026-11-24 | Add files via upload
+612d9c9 | snafila71-tech | 2026-11-24 | Initial commit
